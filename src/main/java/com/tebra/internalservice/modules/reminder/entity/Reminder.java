@@ -1,5 +1,6 @@
 package com.tebra.internalservice.modules.reminder.entity;
 
+import com.tebra.internalservice.modules.reminder.domain.OptionTime;
 import com.tebra.internalservice.modules.reminder.domain.RecurrenceType;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -38,6 +39,13 @@ public class Reminder {
 
     @Column(nullable = false)
     private LocalDateTime lastUpdate;
+
+    @Column
+    private Integer numberTime;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private OptionTime optionTime;
 
     @PrePersist
     public void onCreate() {
