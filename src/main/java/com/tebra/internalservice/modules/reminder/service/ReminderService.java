@@ -39,6 +39,15 @@ public class ReminderService {
                 reminder.setMessage(request.getMessage());
                 reminder.setNextExecution(UtilsDate.parseDate(request.getNextExecution(), "dd-MM-yyyy HH:mm"));
                 reminder.setRecurrence(request.getRecurrence());
+
+                if (request.getNumberTime() != null && request.getNumberTime() > 0) {
+                    reminder.setNumberTime(request.getNumberTime());
+
+                    if (request.getOptionTime() != null) {
+                        reminder.setOptionTime(request.getOptionTime());
+                    }
+                }
+
                 reminderRepository.save(reminder);
                 return convertToResponse(reminder);
             }
@@ -51,6 +60,14 @@ public class ReminderService {
         reminder.setActive(true);
         reminder.setOwnerDiscordId(request.getOwnerDiscordId());
         reminder.setRecurrence(request.getRecurrence());
+
+        if (request.getNumberTime() != null && request.getNumberTime() > 0) {
+            reminder.setNumberTime(request.getNumberTime());
+
+            if (request.getOptionTime() != null) {
+                reminder.setOptionTime(request.getOptionTime());
+            }
+        }
 
         Reminder reminderCreated = reminderRepository.save(reminder);
 
@@ -106,6 +123,8 @@ public class ReminderService {
         reminder.setNextExecution(UtilsDate.parseDate(request.getNextExecution(), "dd-MM-yyyy HH:mm"));
         reminder.setRecurrence(request.getRecurrence());
         reminder.setActive(request.getActive());
+        reminder.setNumberTime(request.getNumberTime());
+        reminder.setOptionTime(request.getOptionTime());
 
         if (reminder.getNextExecution().toLocalDate().isBefore(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de ejecución debe ser futura");
@@ -123,6 +142,9 @@ public class ReminderService {
         reminderResponse.setActive(reminder.isActive());
         reminderResponse.setOwnerDiscordId(reminder.getOwnerDiscordId());
         reminderResponse.setRecurrence(reminder.getRecurrence());
+        reminderResponse.setNumberTime(reminder.getNumberTime());
+        reminderResponse.setOptionTime(reminder.getOptionTime());
+
         return reminderResponse;
     }
 
@@ -139,11 +161,20 @@ public class ReminderService {
                 case DAILY -> nextExecution.plusDays(1);
                 case WEEKLY -> nextExecution.plusWeeks(1);
                 case MONTHLY -> nextExecution.plusMonths(1);
+                case CUSTOM -> calculateCustomNextExecution(reminder);
                 default -> nextExecution;
             };
         }
 
         return nextExecution;
+    }
+
+    private LocalDateTime calculateCustomNextExecution(Reminder reminder) {
+        return switch (reminder.getOptionTime()) {
+            case DAY -> reminder.getNextExecution().plusDays(reminder.getNumberTime());
+            case WEEK -> reminder.getNextExecution().plusWeeks(reminder.getNumberTime());
+            case MONTH -> reminder.getNextExecution().plusMonths(reminder.getNumberTime());
+        };
     }
 
     public void delete(Long reminderId) {
