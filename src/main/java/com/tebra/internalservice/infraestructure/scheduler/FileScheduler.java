@@ -51,7 +51,12 @@ public class FileScheduler {
 
             log.info("Deleting expired file {}", fileName);
 
-            fileStorage.delete(fileName);
+            try {
+                fileStorage.delete(fileName);
+            } catch (IllegalArgumentException e) {
+                log.error(e.getMessage());
+            }
+
             fileService.deleteById(file.getId());
         });
     }
