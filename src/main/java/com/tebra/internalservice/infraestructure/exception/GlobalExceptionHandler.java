@@ -2,6 +2,8 @@ package com.tebra.internalservice.infraestructure.exception;
 
 import com.tebra.internalservice.modules.account.exception.AccountDuplicateException;
 import com.tebra.internalservice.modules.account.exception.AccountNotFoundException;
+import com.tebra.internalservice.modules.gif.exception.GifDuplicateException;
+import com.tebra.internalservice.modules.gif.exception.GifNotFoundException;
 import com.tebra.internalservice.modules.reminder.exception.ReminderDuplicateException;
 import com.tebra.internalservice.modules.reminder.exception.ReminderNotFoundException;
 import com.tebra.internalservice.modules.storage.exception.FileNotFoundException;
@@ -71,6 +73,26 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(new ErrorResponse(
                         HttpStatus.NOT_FOUND.value(),
+                        e.getMessage()
+                ));
+    }
+
+    @ExceptionHandler(GifNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleAccountNotFound(GifNotFoundException e) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(
+                        HttpStatus.NOT_FOUND.value(),
+                        e.getMessage()
+                ));
+    }
+
+    @ExceptionHandler(GifDuplicateException.class)
+    public ResponseEntity<ErrorResponse> handleAccountNotFound(GifDuplicateException e) {
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse(
+                        HttpStatus.CONFLICT.value(),
                         e.getMessage()
                 ));
     }

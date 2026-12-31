@@ -46,4 +46,8 @@ public class AccountService {
         Account account = accountRepository.findByUserDiscordId(userDiscordId).orElseThrow(() -> new AccountNotFoundException(userDiscordId));
         accountRepository.delete(account);
     }
+
+    public Account getAccount(String userDiscordId) {
+        return accountRepository.findByUserDiscordId(userDiscordId).orElseThrow(() -> new AccountNotFoundException(userDiscordId));
+    }
 }
