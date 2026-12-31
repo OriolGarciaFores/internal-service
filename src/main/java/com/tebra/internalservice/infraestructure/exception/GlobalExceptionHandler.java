@@ -1,5 +1,7 @@
 package com.tebra.internalservice.infraestructure.exception;
 
+import com.tebra.internalservice.modules.account.exception.AccountDuplicateException;
+import com.tebra.internalservice.modules.account.exception.AccountNotFoundException;
 import com.tebra.internalservice.modules.reminder.exception.ReminderDuplicateException;
 import com.tebra.internalservice.modules.reminder.exception.ReminderNotFoundException;
 import com.tebra.internalservice.modules.storage.exception.FileNotFoundException;
@@ -45,6 +47,26 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(FileNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleFileNotFound(FileNotFoundException e) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(
+                        HttpStatus.NOT_FOUND.value(),
+                        e.getMessage()
+                ));
+    }
+
+    @ExceptionHandler(AccountDuplicateException.class)
+    public ResponseEntity<ErrorResponse> handleAccountDuplicate(AccountDuplicateException e) {
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse(
+                        HttpStatus.CONFLICT.value(),
+                        e.getMessage()
+                ));
+    }
+
+    @ExceptionHandler(AccountNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleAccountNotFound(AccountNotFoundException e) {
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
                 .body(new ErrorResponse(
