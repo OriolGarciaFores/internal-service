@@ -3,7 +3,6 @@ package com.tebra.internalservice.modules.gif.service;
 import com.tebra.internalservice.modules.account.entity.Account;
 import com.tebra.internalservice.modules.account.service.AccountService;
 import com.tebra.internalservice.modules.gif.dto.GifCreateRequest;
-import com.tebra.internalservice.modules.gif.dto.GifDeleteRequest;
 import com.tebra.internalservice.modules.gif.dto.GifResponse;
 import com.tebra.internalservice.modules.gif.entity.Gif;
 import com.tebra.internalservice.modules.gif.exception.GifDuplicateException;
@@ -43,10 +42,8 @@ public class GifService {
         return convertToResponse(gifRepository.save(gif));
     }
 
-    public void delete(GifDeleteRequest request) {
-        Account account = accountService.getAccount(request.getUserDiscordId());
-        Gif gif = gifRepository.findByTitleAndAccountId(request.getTitle(), account.getId()).orElseThrow(() -> new GifNotFoundException(request.getTitle()));
-        gifRepository.delete(gif);
+    public void delete(Long id) {
+        gifRepository.deleteById(id);
     }
 
     public List<GifResponse> findByTitle(String title) {
@@ -58,6 +55,14 @@ public class GifService {
 
     public GifResponse findById(Long id) {
         return convertToResponse(gifRepository.findById(id).orElseThrow(() -> new GifNotFoundException(id)));
+    }
+
+    public List<GifResponse> findCandidatesToDelete(String title, String userDiscordId) {
+        Account account = accountService.getAccount(userDiscordId);
+        return gifRepository.findByTitleContainingAndAccountId(title, account.getId())
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
     }
 
     private GifResponse convertToResponse(Gif gif) {

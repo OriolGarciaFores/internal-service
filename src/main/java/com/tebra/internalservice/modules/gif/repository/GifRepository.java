@@ -8,11 +8,9 @@ import java.util.Optional;
 
 public interface GifRepository extends JpaRepository<Gif, Long> {
 
-    List<Gif> findByAccountId(Long accountId);
-
     List<Gif> findByTitleContaining(String title);
 
     Optional<Gif> findByTitle(String title);
 
-    Optional<Gif> findByTitleAndAccountId(String title, Long accountId);
+    List<Gif> findByTitleContainingAndAccountId(String title, Long accountId);
 }

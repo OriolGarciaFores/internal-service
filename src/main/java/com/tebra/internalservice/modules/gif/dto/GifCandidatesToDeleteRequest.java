@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class GifDeleteRequest {
+public class GifCandidatesToDeleteRequest {
     private String title;
     private String userDiscordId;
 }
