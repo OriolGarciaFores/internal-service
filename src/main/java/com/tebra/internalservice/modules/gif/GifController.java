@@ -2,7 +2,6 @@ package com.tebra.internalservice.modules.gif;
 
 import com.tebra.internalservice.modules.gif.dto.GifCreateRequest;
 import com.tebra.internalservice.modules.gif.dto.GifDeleteRequest;
-import com.tebra.internalservice.modules.gif.dto.GifFindRequest;
 import com.tebra.internalservice.modules.gif.dto.GifResponse;
 import com.tebra.internalservice.modules.gif.service.GifService;
 import org.springframework.http.ResponseEntity;
