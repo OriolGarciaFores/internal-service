@@ -29,13 +29,13 @@ public class GifService {
     public GifResponse create(GifCreateRequest request) {
         Account account = accountService.getAccount(request.getUserDiscordId());
 
-        if (gifRepository.findByTitle(request.getTitle()).isPresent()) {
+        if (gifRepository.findByTitle(request.getTitle().toLowerCase()).isPresent()) {
             throw new GifDuplicateException(request.getTitle());
         }
 
         Gif gif = new Gif();
         gif.setAccount(account);
-        gif.setTitle(request.getTitle());
+        gif.setTitle(request.getTitle().toLowerCase());
         gif.setUrl(request.getUrl());
         gif.setCreateDate(LocalDateTime.now());
         gif.setLastUpdate(LocalDateTime.now());

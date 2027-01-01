@@ -33,7 +33,7 @@ public class GifController {
 
     @GetMapping("/search")
     public List<GifResponse> findByTitle(@RequestParam String title) {
-        return gifService.findByTitle(title);
+        return gifService.findByTitle(title.toLowerCase());
     }
 
     @GetMapping("/{id}")
